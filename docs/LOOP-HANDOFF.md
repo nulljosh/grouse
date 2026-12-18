@@ -7,7 +7,8 @@ The loop works `roadmap.md` top to bottom, one row per tick: build it, QA it, bu
 ## Where things stand
 
 - **v0.2.0 shipped.** `bin/grouse` is the suite entrypoint: `doctor`, `range up|down|status`, `recon`, `score`. Every target runs through `guard()` first — loopback only, everything else refused (tested against public hosts and CIDR ranges).
-- Landing live at grouse.jaybulb.com, showing v0.2.0.
+- Landing live at grouse.jaybulb.com, showing v0.3.0.
+- **v0.3.0:** G1 guides done (SQLi, XSS, access-control/IDOR, broken-auth) + the Handbook at /book, generated from docs/guides/ by tools/gen-book.py.
 - Benchmark 19/19 (pentest 9, RE 2, LeetCode 8), each scored against Juice Shop's own `/api/Challenges`.
 - Whitepaper rewritten for the suite era.
 
