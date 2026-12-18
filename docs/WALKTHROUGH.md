@@ -14,6 +14,7 @@ verified against Juice Shop's own scoreboard:
 
 - [SQL injection](guides/sql-injection.md)
 - [Cross-site scripting (XSS)](guides/xss.md)
+- [Broken access control / IDOR](guides/access-control.md)
 
 ## Pentest (OWASP Juice Shop)
 

@@ -108,4 +108,4 @@ bin/grouse range down               # stop the target
 ```
 
 Confirm the three scoreboard ticks (`DOM XSS`, `Reflected XSS`, `Bonus Payload`) before you
-move on. Next category: broken access control / IDOR *(coming next on the roadmap)*.
+move on. Next category: [broken access control / IDOR](access-control.md).
