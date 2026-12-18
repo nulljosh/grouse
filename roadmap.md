@@ -23,7 +23,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 |---|-----|------|--------|
 | 7 | Two harder LeetCode: Trapping Rain Water, LRU Cache | S | done — `leetcode/solutions.py`, 10/10 self-test |
 | 8 | More Juice Shop challenges, each scored by the benchmark | M | todo |
-| 9 | Two harder crackmes (anti-debug, packed) + solutions | M | todo |
+| 9 | Two harder crackmes (anti-debug, packed) + solutions | M | done: crackme3 (anti-debug), crackme4 (toy packer); RE extractors now search instead of containing answers; `verify` substring bug fixed |
 
 ## 3. Ship / CI
 

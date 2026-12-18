@@ -102,12 +102,73 @@ server-side, behind an API, never in code you ship.
 
 ---
 
+## crackme3 — it knows you're watching
+
+Try the crackme1 move: `lldb re/bin/crackme3`, `run`. It prints `debugger detected` and quits
+before it ever asks for a key. That's **anti-debugging**: first thing, the program asks the kernel
+whether it is being traced (a `sysctl` call that reads the `P_TRACED` flag on its own process),
+and if lldb is attached it refuses to play.
+
+You have two ways round it, and both are worth knowing:
+
+1. **Patch the check.** In lldb, stop at the branch after the check and flip the result, or skip
+   the call. Real anti-debug is often several checks deep, so this gets tedious fast.
+2. **Don't run it at all. Read it.** A debugger check only fires when the code *runs*. Static
+   analysis never runs it, so there's nothing to detect. This is the faster route here.
+
+```
+otool -tv re/bin/crackme3
+```
+
+The compare loop looks just like crackme2's, with a different constant. On Intel it's
+`xorl $0xa7, %eax`. The key is nine bytes stored XORed with `0xA7`. Read those bytes, XOR each with
+`0xA7`, and you have it. Feed it in without a debugger attached:
+
+```
+echo <your key> | re/bin/crackme3       # → valid
+```
+
+**Lesson:** anti-debugging fights *dynamic* analysis. It does nothing against someone who reads
+the binary instead of running it. A protection that only works while you watch the program is a
+speed bump.
+
+## crackme4 — the key only exists at runtime
+
+`strings re/bin/crackme4` prints a few junk-looking characters, and they aren't the key. Disassemble
+it and look for a compare against a constant: there isn't one. This is a toy version of
+**packing**. The key never exists in the file. At startup a decoder loop rebuilds it in memory from
+scrambled bytes, and only *then* does the program compare it against your input with `strcmp`.
+
+crackme3 locked out the debugger, so you went static. This one makes static reading slow, so go
+dynamic. Let it unpack, then read the memory:
+
+```
+lldb re/bin/crackme4
+(lldb) b strcmp
+(lldb) run
+(lldb) register read rsi            # Intel: strcmp's 2nd argument. Apple Silicon: x1
+(lldb) x/s $rsi                     # the unpacked key, sitting in memory
+```
+
+By the time `strcmp` runs, the decoder has already done your work. Or replicate the decoder
+statically: `otool -tv` shows `xorl $0x3c` then `subl $0x10` on each stored byte. Undo both and you
+get the same answer.
+
+**Lesson:** packing hides the secret *at rest*, in the file. It can't hide it *in use*: the program
+has to unpack it to use it, and the moment it does, a debugger can read it. Pair this with crackme3
+and you have the whole contest. Protections against reading lose to running, and protections
+against running lose to reading.
+
+---
+
 ## How the benchmark checks this
 
-`bin/grouse score --re` doesn't trust a write-up. For each crackme it extracts the secret the
-documented way, then *runs the binary and feeds it in*, and only counts the solve if the binary
-says `correct` / `valid`. Nothing is marked done on faith — same rule as the web track's
-scoreboard.
+`bin/grouse score --re` doesn't trust a write-up, and no answer is written into it. For each
+crackme it knows only what you would read off the disassembly: the transform's constants and the
+key's length. It *searches* the binary for the secret. It decodes every stretch of bytes with that
+transform, keeps the ones that come out key-shaped, and runs the binary on each. A solve counts only
+when the binary itself prints `correct` or `valid`, matched as a whole word so `invalid` never
+counts.
 
 ```
 re/build.sh && bin/grouse score --re
@@ -117,8 +178,8 @@ re/build.sh && bin/grouse score --re
 
 ## Where this goes next
 
-You read strings, then a compare, then undid a transform. That ladder — `strings` → `otool -tv`
-→ `lldb` with breakpoints and registers — is the whole method. Harder targets add anti-debugging
-(code that notices lldb and behaves differently) and packing (the real code is unpacked into
-memory at startup), but the first move never changes: run it, watch what it touches, read the
-values it can't hide from itself.
+You read strings, then a compare, undid a transform, read past an anti-debug check, and let a
+packer unpack for you. That ladder is the whole method: `strings`, then `otool -tv`, then `lldb`
+with breakpoints and registers. Real targets stack these defences and add more (real packers,
+obfuscated control flow, checks hidden in odd places), but the first move never changes. Run it,
+watch what it touches, and read the values it can't hide from itself.

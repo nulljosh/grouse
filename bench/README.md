@@ -16,9 +16,11 @@ asks Juice Shop's own `/api/Challenges` scoreboard whether that challenge flippe
 passes only when the app itself marks it solved, so a payload that returns `200` but doesn't actually
 exploit anything still fails. That is the point: the score can't be faked.
 
-**Reverse engineering.** Each solver pulls the secret out of the binary the documented way, then runs
-the binary and checks it accepts that secret. crackme1's password is a plain string; crackme2's key is
-stored XOR'd, so `strings` finds nothing and the solver undoes the XOR.
+**Reverse engineering.** No answer is written into the benchmark. Each solver knows only what the
+disassembly shows (the transform's constants and the key length). It searches the binary for a
+key-shaped secret and lets the binary judge each candidate. The win word is matched whole, so
+`invalid` never passes as `valid`. crackme1 is a plain string, crackme2 and crackme3 are XOR'd
+(crackme3 also blocks debuggers), and crackme4 is unpacked at runtime.
 
 ## Scope
 

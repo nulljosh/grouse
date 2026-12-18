@@ -8,6 +8,11 @@ The loop works `roadmap.md` top to bottom, one row per tick: build it, QA it, bu
 
 - **v0.2.0 shipped.** `bin/grouse` is the suite entrypoint: `doctor`, `range up|down|status`, `recon`, `score`. Every target runs through `guard()` first — loopback only, everything else refused (tested against public hosts and CIDR ranges).
 - Landing live at grouse.jaybulb.com, showing v0.3.0.
+- **Bench honesty fix (v0.8.0):** `verify()` used `win in stdout`, so `invalid` passed as `valid`, and the crackme2 row
+  never verified anything. Fixed with a whole-word match. The RE extractors no longer contain their answers; they search.
+- **Landing still says 19/19** (hero.js, fact tile, README, WHITEPAPER). That was the last real full run. The set is now
+  9 web + 4 RE + 10 LeetCode. RE and LeetCode are verified 14/14 here, but web needs Juice Shop, which this iMac can't host.
+  Re-run the full bench on the Mac Mini, then recapture the landing. Never hand-edit the numbers.
 - **v0.3.0:** G1 guides done (SQLi, XSS, access-control/IDOR, broken-auth) + the Handbook at /book, generated from docs/guides/ by tools/gen-book.py.
 - Benchmark 19/19 (pentest 9, RE 2, LeetCode 8), each scored against Juice Shop's own `/api/Challenges`.
 - Whitepaper rewritten for the suite era.

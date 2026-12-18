@@ -81,6 +81,19 @@ is its own inverse: read the encoded bytes out of the Mach-O, XOR each with `0x5
 falls out. **Lesson:** obfuscation slows a reader down, it doesn't stop one. Real secrets live server-side,
 never in code you ship.
 
+### crackme3 — anti-debugging
+Run it under lldb and it prints `debugger detected` and quits: it asks the kernel (`sysctl`,
+the `P_TRACED` flag) whether it's being traced. A debugger check only fires when the code runs,
+so don't run it. Read it. `otool -tv` shows the same compare loop as crackme2 with `0xA7` as
+the XOR key, and undoing it gives `N0-TR4C3D`. **Lesson:** anti-debugging fights dynamic analysis
+and does nothing against static.
+
+### crackme4 — a toy packer
+The key is never in the file. A decoder loop rebuilds it in memory at startup (`xor 0x3c`, then
+`sub 0x10`) before `strcmp`. So go dynamic: `b strcmp`, `run`, read the second argument and
+get `UNP4CK-ME`. **Lesson:** packing hides a secret at rest, but the program has to unpack it to
+use it, and a debugger can read it then.
+
 ## LeetCode
 
 Not hacking, but the same muscle: see the structure under the problem. The notes live in the code itself
@@ -91,5 +104,7 @@ one pass. Run `python3 -I leetcode/solutions.py` to check them.
 
 `bench/bench.py` doesn't trust its own payloads. After each pentest solver fires, it asks Juice Shop's own
 `/api/Challenges` scoreboard whether that challenge flipped to solved, so a request that returns `200`
-without actually exploiting anything still scores zero. The crackme solvers extract the secret and then run
-the binary to confirm it accepts it. Nothing is marked solved on faith.
+without actually exploiting anything still scores zero. The crackme solvers have no answers written in. They search
+each binary using only what the disassembly shows (the transform's constants and the key length),
+then run the binary to confirm it accepts what they found, matched as a whole word so `invalid`
+never counts as `valid`. Nothing is marked solved on faith.

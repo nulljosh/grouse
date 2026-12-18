@@ -2,7 +2,7 @@
 
 <img src="web/icon.svg" width="80" height="80" alt="grouse icon">
 
-![version](https://img.shields.io/badge/version-v0.7.0-green) ![license](https://img.shields.io/badge/license-Apache_2.0-green)
+![version](https://img.shields.io/badge/version-v0.8.0-green) ![license](https://img.shields.io/badge/license-Apache_2.0-green)
 
 Learn to break in on your own machine. Two tracks: attack a deliberately broken web shop and crack small binaries. Everything runs on your Mac, with no VM and no Docker.
 

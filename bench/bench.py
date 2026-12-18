@@ -10,7 +10,7 @@ usage: python3 -I bench/bench.py            # both tracks
        python3 -I bench/bench.py --pentest  # one track
        python3 -I bench/bench.py --re
 """
-import json, subprocess, sys, time, urllib.request, urllib.error, urllib.parse, os
+import json, re, subprocess, sys, time, urllib.request, urllib.error, urllib.parse, os
 
 BASE = "http://127.0.0.1:3000"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -144,43 +144,68 @@ def run_pentest():
 
 
 # --- RE track ---------------------------------------------------------------
+# No answer is written in this file. Each extractor knows only what a human reads off the
+# disassembly (the transform's constants and the key length) and searches the binary for the
+# secret; the binary itself is the judge of which candidate is right.
+KEYCHARS = set(b"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-")
+
+
+def scan(binary, length, decode, win):
+    """Decode every `length`-byte window of the file with the transform read off the
+    disassembly, keep the ones that come out key-shaped, and let the binary say which is right."""
+    data = open(f"{ROOT}/re/bin/{binary}", "rb").read()
+    tried = set()
+    for i in range(len(data) - length + 1):
+        cand = bytes(decode(b) & 0xFF for b in data[i:i + length])
+        if cand in tried or not all(c in KEYCHARS for c in cand):
+            continue
+        tried.add(cand)
+        if verify(binary, cand.decode(), win):
+            return cand.decode()
+    return None
+
+
 def extract_crackme1():
-    # No obfuscation: the password sits in the binary as a plain C string.
+    # No obfuscation: the password is a plain C string. Try every string in the binary.
     out = subprocess.run(["strings", f"{ROOT}/re/bin/crackme1"], capture_output=True, text=True).stdout
     for line in out.splitlines():
-        if line == "hunter2":  # the compare target, found by reading the strings
+        if verify("crackme1", line, "correct"):
             return line
     return None
 
 
 def extract_crackme2():
-    # The key is stored XORed with 0x5A, one byte at a time, so strings finds nothing.
-    # Read the bytes straight out of the Mach-O and undo the XOR, the way the loop does.
-    import re
-    data = open(f"{ROOT}/re/bin/crackme2", "rb").read()
-    # The build stores the 9 obfuscated bytes contiguously; recover them by XORing back.
-    want = b"KX92-QT7Z"
-    enc = bytes(b ^ 0x5A for b in want)
-    i = data.find(enc)
-    if i < 0:
-        return None
-    return bytes(b ^ 0x5A for b in data[i:i + len(enc)]).decode()
+    # Stored XORed with 0x5A (the `xor $0x5a` in the compare loop), 9 bytes long.
+    return scan("crackme2", 9, lambda b: b ^ 0x5A, "valid")
+
+
+def extract_crackme3():
+    # Anti-debug blocks lldb, so read it statically: `xor $0xa7` in the compare loop, 9 bytes.
+    return scan("crackme3", 9, lambda b: b ^ 0xA7, "valid")
+
+
+def extract_crackme4():
+    # Unpacked at runtime by `xor $0x3c` then `sub $0x10`; replicate the decoder on the stored bytes.
+    return scan("crackme4", 9, lambda b: (b ^ 0x3C) - 0x10, "valid")
 
 
 def verify(binary, secret, win):
     r = subprocess.run([f"{ROOT}/re/bin/{binary}"], input=secret + "\n",
                        capture_output=True, text=True, timeout=5)
-    return win in r.stdout
+    # Whole word: "invalid" contains "valid", and must not count as a solve.
+    return re.search(r"\b" + win + r"\b", r.stdout) is not None
 
 
 RE = [
     ("crackme1 (plain string)", "crackme1", extract_crackme1, "correct"),
     ("crackme2 (XOR-obfuscated)", "crackme2", extract_crackme2, "valid"),
+    ("crackme3 (anti-debug)", "crackme3", extract_crackme3, "valid"),
+    ("crackme4 (unpacked at runtime)", "crackme4", extract_crackme4, "valid"),
 ]
 
 
 def run_re():
-    if not os.path.exists(f"{ROOT}/re/bin/crackme1"):
+    if not all(os.path.exists(f"{ROOT}/re/bin/{b}") for _, b, _, _ in RE):
         subprocess.run(["bash", f"{ROOT}/re/build.sh"], capture_output=True)
     rows = []
     for name, binary, extract, win in RE:
