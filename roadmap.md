@@ -29,7 +29,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 
 | # | Row | Size | Status |
 |---|-----|------|--------|
-| 10 | CI runs the benchmark `--re --leetcode` on every push | S | todo |
+| 10 | CI runs the benchmark `--re --leetcode` on every push | S | done — `.github/workflows/ci.yml`, macos-15, also checks the Handbook is regenerated |
 
 ## 4. Suite plumbing — after guides + content
 
