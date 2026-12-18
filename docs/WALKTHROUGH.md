@@ -9,9 +9,11 @@ that sentence.
 
 ## Step-by-step guides
 
-Deeper, teach-it-to-yourself walkthroughs per category, each tied to the local target and scored:
+Deeper, teach-it-to-yourself walkthroughs per category, each tied to the local target and
+verified against Juice Shop's own scoreboard:
 
 - [SQL injection](guides/sql-injection.md)
+- [Cross-site scripting (XSS)](guides/xss.md)
 
 ## Pentest (OWASP Juice Shop)
 

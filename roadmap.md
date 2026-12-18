@@ -12,7 +12,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 
 | # | Row | Size | Status |
 |---|-----|------|--------|
-| G1 | Juice Shop — a walkthrough per challenge category (SQLi, XSS, broken auth, IDOR…), each scored | L | in progress — SQLi done (`docs/guides/sql-injection.md`); XSS, broken auth/IDOR next |
+| G1 | Juice Shop — a walkthrough per challenge category (SQLi, XSS, broken auth, IDOR…), each scored | L | in progress — SQLi + XSS done (`docs/guides/`); broken auth/IDOR next |
 | G2 | Reverse engineering — step-by-step per crackme (lldb breakpoints, reading registers) | M | todo |
 | G3 | Getting-started guide per training platform in scope (HTB, THM, picoCTF, OverTheWire, PortSwigger) | M | todo |
 | G4 | "Own box" guide — spin up a target you own and point grouse at it safely | S | todo |

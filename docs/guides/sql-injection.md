@@ -116,4 +116,4 @@ bin/grouse score --pentest          # confirm the three above are scored
 bin/grouse range down               # stop the target
 ```
 
-Next category: [cross-site scripting](xss.md) *(coming next on the roadmap)*.
+Next category: [cross-site scripting](xss.md).
