@@ -7,6 +7,12 @@ binary in this repo. See [RULES.md](RULES.md).
 The golden rule under all of it: the app trusts input it shouldn't. Every hack below is one version of
 that sentence.
 
+## Step-by-step guides
+
+Deeper, teach-it-to-yourself walkthroughs per category, each tied to the local target and scored:
+
+- [SQL injection](guides/sql-injection.md)
+
 ## Pentest (OWASP Juice Shop)
 
 ### 1. Login Admin — SQL injection
