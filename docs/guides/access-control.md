@@ -96,5 +96,4 @@ bin/grouse range down               # stop the target
 ```
 
 That's the three headline injection/access categories — [SQLi](sql-injection.md),
-[XSS](xss.md), and broken access control. Broken authentication (weak passwords, password
-reset) is its own guide, still on the roadmap.
+[XSS](xss.md), and broken access control. Next: [broken authentication](broken-auth.md).
