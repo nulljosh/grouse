@@ -17,6 +17,7 @@ verified against Juice Shop's own scoreboard. Read them as one book at
 - [Cross-site scripting (XSS)](guides/xss.md)
 - [Broken access control / IDOR](guides/access-control.md)
 - [Broken authentication](guides/broken-auth.md)
+- [Reverse engineering the crackmes](guides/reverse-engineering.md)
 
 ## Pentest (OWASP Juice Shop)
 

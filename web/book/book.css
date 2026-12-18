@@ -47,6 +47,8 @@ a:hover { text-decoration: underline; }
 .toc a.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
 .toc a small { min-width: 18px; font-variant-numeric: tabular-nums; color: var(--text2); font-weight: 600; }
 .toc a.active small { color: var(--accent); }
+.toc-part { margin: var(--s4) 0 var(--s1); padding: 0 var(--s3); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text); font-weight: 700; }
+.toc-part:first-child { margin-top: 0; }
 
 /* book column */
 .book { max-width: var(--measure); padding: var(--s6) 0 var(--s7); min-width: 0; }
@@ -64,6 +66,7 @@ a:hover { text-decoration: underline; }
 /* chapter openers */
 .chapter { padding-top: var(--s6); scroll-margin-top: 72px; }
 .opener { margin: 0 0 var(--s5); padding-bottom: var(--s4); border-bottom: 1px solid var(--border); }
+.opener .part { margin: 0 0 var(--s3); font-size: var(--size-footnote); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .chap-no { display: flex; align-items: baseline; gap: var(--s4); margin: 0 0 var(--s2); }
 .chap-no span { font-size: var(--size-footnote); letter-spacing: .08em; text-transform: uppercase; color: var(--text2); font-weight: 600; }
 .chap-no b { font-size: clamp(56px, 11vw, 104px); line-height: .9; font-weight: 800; letter-spacing: -.04em; color: color-mix(in srgb, var(--accent) 22%, var(--bg)); }

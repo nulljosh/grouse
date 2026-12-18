@@ -17,28 +17,31 @@ os.chdir(ROOT)
 OUT = "web/book/index.html"
 REPO = "https://github.com/nulljosh/grouse/blob/main"
 
-# The reading order and the clean chapter titles. The guide files keep their own longer H1s.
+# The reading order: (file, clean title, part). The guide files keep their own longer H1s.
 ORDER = [
-    ("sql-injection", "SQL injection"),
-    ("xss", "Cross-site scripting"),
-    ("access-control", "Broken access control"),
-    ("broken-auth", "Broken authentication"),
+    ("sql-injection", "SQL injection", "Part I · The web shop"),
+    ("xss", "Cross-site scripting", "Part I · The web shop"),
+    ("access-control", "Broken access control", "Part I · The web shop"),
+    ("broken-auth", "Broken authentication", "Part I · The web shop"),
+    ("reverse-engineering", "Reverse engineering", "Part II · The binaries"),
 ]
 
 PREFACE = """\
-This is a field guide to five ways an application trusts input it should not, each one practised against
-a target on your own Mac — never anyone else's. The dojo is [grouse](../): OWASP Juice Shop pinned to
-`127.0.0.1`, and a handful of small binaries to crack. Every page here points only there.
+grouse has two tracks, and they are the same habit pointed two ways. In **Part I** you attack a
+deliberately broken web shop — OWASP Juice Shop, pinned to `127.0.0.1`. In **Part II** you crack small
+binaries you compiled yourself. Both come down to one sentence: **something trusts what it shouldn't.**
 
-One sentence runs under all of it: **the app trusts input it shouldn't.** SQL injection trusts your input
-as query. Cross-site scripting trusts it as page markup. Broken access control trusts the id you ask for.
-Broken authentication trusts a weak secret. Learn to see that one sentence and the hundred and eighty-odd
-Juice Shop challenges collapse into five ideas.
+A web form trusts your input as a query (SQL injection) or as page markup (cross-site scripting). An
+endpoint trusts the id you ask for (broken access control) or a weak secret (broken authentication). A
+shipped binary trusts that nobody will read it — but a compiled program *is* its secrets. Learn to see
+that one sentence and the hundred-and-eighty-odd Juice Shop challenges, and every crackme, collapse into a
+handful of ideas.
 
-Do each challenge yourself in the browser first, then read the chapter for *why* it worked and how to fix
-it. The honest judge is Juice Shop's own score board: a payload that returns `200` without exploiting
-anything never counts. Before anything else, read the rules of engagement — they bind you and they are the
-whole point.
+Do each one yourself first, then read the chapter for *why* it worked and how to fix it. The honest judge
+is the target itself — Juice Shop's own score board for the web, and the binary accepting the secret for
+the crackmes. A payload that returns `200` without exploiting anything, or a write-up that can't actually
+unlock the binary, never counts. Before anything else, read the rules of engagement — they bind you and
+they are the whole point.
 
 > Everything in here is allowed inside the room, and nothing in here is allowed outside it. The target is
 `127.0.0.1` or a listed training platform, never a site, account or network you do not own. Unauthorized
@@ -52,7 +55,7 @@ def slug(s):
 
 def relink(text):
     """Guide cross-links to in-page anchors; repo-doc links to GitHub."""
-    for cid, _ in ORDER:
+    for cid, _, _ in ORDER:
         text = re.sub(r"\((?:\.\./)?" + re.escape(cid) + r"\.md\)", "(#" + cid + ")", text)
     text = text.replace("(../RULES.md)", "(#rules)").replace("(RULES)", "(#rules)")
     text = re.sub(r"\(\.\./([A-Za-z0-9_-]+)\.md\)", r"(" + REPO + r"/docs/\1.md)", text)
@@ -133,13 +136,14 @@ def render(text, cid):
     return "\n".join(out)
 
 
-def chapter(cid, title, number, text):
+def chapter(cid, title, number, text, part_label=None):
     body = render(relink(text), cid)
     big = str(number) if number else "&middot;"
     no = f'<p class="chap-no"><span>{"Chapter " + str(number) if number else "Preface"}</span><b>{big}</b></p>'
+    pl = f'<p class="part">{inline(part_label)}</p>' if part_label else ""
     src = f'<a class="edit" href="{REPO}/docs/guides/{cid}.md" target=_blank rel=noopener>Edit this chapter</a>' if number else ""
     return (f'<section class="chapter" id="{cid}">'
-            f'<header class="opener">{no}<h1 id="{cid}-top">{inline(title)}</h1></header>'
+            f'<header class="opener">{pl}{no}<h1 id="{cid}-top">{inline(title)}</h1></header>'
             f'{body}{src}</section>')
 
 
@@ -148,12 +152,17 @@ def chapters_and_toc():
     # preface
     parts.append(chapter("preface", "The one sentence", None, PREFACE))
     toc.append(f'<li><a href="#preface"><small>&middot;</small>The one sentence</a></li>')
-    # the guides
-    for n, (cid, title) in enumerate(ORDER, 1):
+    # the guides, grouped into parts
+    seen = None
+    for n, (cid, title, part) in enumerate(ORDER, 1):
         path = f"docs/guides/{cid}.md"
         text = open(path).read()
         text = re.sub(r"^# .*\n", "", text, count=1)      # drop the guide's own H1; the opener shows the title
-        parts.append(chapter(cid, title, n, text))
+        new_part = part if part != seen else None
+        if new_part:
+            toc.append(f'<li class="toc-part">{inline(part)}</li>')
+            seen = part
+        parts.append(chapter(cid, title, n, text, new_part))
         toc.append(f'<li><a href="#{cid}"><small>{n}</small>{inline(title)}</a></li>')
     # a short rules appendix, inlined so the book is self-contained offline
     rules = open("docs/RULES.md").read()
