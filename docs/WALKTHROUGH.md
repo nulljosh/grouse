@@ -18,6 +18,7 @@ verified against Juice Shop's own scoreboard. Read them as one book at
 - [Broken access control / IDOR](guides/access-control.md)
 - [Broken authentication](guides/broken-auth.md)
 - [Reverse engineering the crackmes](guides/reverse-engineering.md)
+- [Where to go next: the training platforms](guides/training-platforms.md)
 
 ## Pentest (OWASP Juice Shop)
 
