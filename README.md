@@ -10,6 +10,8 @@ Named after Grouse Mountain, the Vancouver peak with the Grind training trail, a
 
 <img src="docs/progress.svg" width="460">
 
+**[Read the Handbook](https://grouse.jaybulb.com/book/)** — the five attack categories as one book, each done against a target on your own machine.
+
 ## The suite
 
 One command runs the whole dojo. Every subcommand that takes a target runs it through a guard

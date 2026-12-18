@@ -10,7 +10,8 @@ that sentence.
 ## Step-by-step guides
 
 Deeper, teach-it-to-yourself walkthroughs per category, each tied to the local target and
-verified against Juice Shop's own scoreboard:
+verified against Juice Shop's own scoreboard. Read them as one book at
+**[grouse.jaybulb.com/book](https://grouse.jaybulb.com/book/)**, or here:
 
 - [SQL injection](guides/sql-injection.md)
 - [Cross-site scripting (XSS)](guides/xss.md)

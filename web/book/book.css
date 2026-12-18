@@ -1,0 +1,107 @@
+/* The grouse Handbook. A book that reads like a book: a fixed sidebar of contents, big numbered
+   chapter openers, one measure of text. Light first, dark follows the system. No beige: white and
+   cool greys with the grouse green as the one accent. Built on /tokens.css. */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* top bar */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: var(--s4);
+  height: 56px; padding: 0 var(--page);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.8) blur(20px);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.bar .brand { display: flex; align-items: center; gap: var(--s2); font-weight: 600; color: var(--text); }
+.bar .crumb { color: var(--text2); font-size: var(--size-subhead); }
+.bar .crumb small { font-variant-numeric: tabular-nums; }
+.bar .src { margin-left: auto; font-size: var(--size-subhead); }
+
+/* reading progress */
+.progress { position: sticky; top: 56px; z-index: 20; height: 2px; background: transparent; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s linear; }
+
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--s6); max-width: 1120px; margin: 0 auto; padding: 0 var(--page); }
+
+/* contents sidebar */
+.toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 88px); overflow: auto; padding: var(--s5) 0; }
+.toc .label { margin: 0 0 var(--s3); font-size: var(--size-footnote); letter-spacing: .06em; text-transform: uppercase; color: var(--text2); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: flex; gap: var(--s3); align-items: baseline; padding: 7px var(--s3); border-radius: 10px; color: var(--text2); font-size: var(--size-subhead); line-height: 1.35; }
+.toc a:hover { color: var(--text); background: var(--bg2); text-decoration: none; }
+.toc a.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
+.toc a small { min-width: 18px; font-variant-numeric: tabular-nums; color: var(--text2); font-weight: 600; }
+.toc a.active small { color: var(--accent); }
+
+/* book column */
+.book { max-width: var(--measure); padding: var(--s6) 0 var(--s7); min-width: 0; }
+
+/* cover */
+.cover { padding: var(--s7) 0 var(--s6); border-bottom: 1px solid var(--border); margin-bottom: var(--s6); }
+.cover .label { margin: 0 0 var(--s4); font-size: var(--size-footnote); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.cover-h { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -.022em; font-weight: 700; margin: 0 0 var(--s4); }
+.cover-sub { font-size: var(--size-title); line-height: 1.4; color: var(--text2); margin: 0 0 var(--s5); max-width: 32ch; }
+.cover-by { font-weight: 600; margin: 0 0 var(--s5); }
+.cover-get { display: flex; gap: var(--s4); align-items: center; }
+.btn { display: inline-flex; align-items: center; height: var(--control); padding: 0 var(--s5); border-radius: var(--r-pill); background: var(--accent); color: #fff; font-weight: 600; }
+.btn:hover { text-decoration: none; filter: brightness(1.06); }
+
+/* chapter openers */
+.chapter { padding-top: var(--s6); scroll-margin-top: 72px; }
+.opener { margin: 0 0 var(--s5); padding-bottom: var(--s4); border-bottom: 1px solid var(--border); }
+.chap-no { display: flex; align-items: baseline; gap: var(--s4); margin: 0 0 var(--s2); }
+.chap-no span { font-size: var(--size-footnote); letter-spacing: .08em; text-transform: uppercase; color: var(--text2); font-weight: 600; }
+.chap-no b { font-size: clamp(56px, 11vw, 104px); line-height: .9; font-weight: 800; letter-spacing: -.04em; color: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.opener h1 { font-size: var(--size-large-title); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; margin: var(--s2) 0 0; }
+
+/* body type */
+.book h2 { font-size: var(--size-title); line-height: 1.25; font-weight: 700; margin: var(--s6) 0 var(--s3); letter-spacing: -.01em; }
+.book h3 { font-size: var(--size-body); font-weight: 700; margin: var(--s5) 0 var(--s2); }
+.book h4 { font-size: var(--size-subhead); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text2); margin: var(--s4) 0 var(--s2); }
+.book p { margin: 0 0 var(--s4); }
+.book ul, .book ol { margin: 0 0 var(--s4); padding-left: var(--s5); }
+.book li { margin: 0 0 var(--s2); }
+.book code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; background: var(--bg2); padding: .1em .4em; border-radius: 6px; }
+.rule { border: 0; border-top: 1px solid var(--border); margin: var(--s6) 0; }
+
+/* code blocks */
+.code { position: relative; margin: 0 0 var(--s4); border: 1px solid var(--border); border-radius: 14px; background: var(--bg2); overflow: hidden; }
+.code pre { margin: 0; padding: var(--s4) var(--s4); overflow-x: auto; }
+.code code { background: none; padding: 0; font-size: var(--size-subhead); line-height: 1.5; }
+.code .lang { position: absolute; top: 0; right: 0; padding: 3px 10px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text2); background: color-mix(in srgb, var(--text) 6%, transparent); border-bottom-left-radius: 10px; }
+.code.out { background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border-color: color-mix(in srgb, var(--accent) 28%, var(--border)); }
+
+/* note / box */
+.box { margin: 0 0 var(--s4); padding: var(--s4); border-radius: 14px; background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+.box .box-h { margin: 0 0 var(--s2); font-weight: 700; font-size: var(--size-subhead); color: var(--accent); }
+.box p:last-child { margin-bottom: 0; }
+
+/* edit link + end */
+.edit { display: inline-block; margin-top: var(--s5); font-size: var(--size-footnote); color: var(--text2); }
+.appendix .chap-no b { color: color-mix(in srgb, var(--text2) 40%, var(--bg)); }
+.end { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--border); color: var(--text2); font-size: var(--size-subhead); }
+.end-by { margin-top: var(--s3); }
+
+/* phone */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .toc { position: static; max-height: none; overflow: visible; padding: var(--s4) 0; margin-bottom: var(--s4); border-bottom: 1px solid var(--border); }
+  .toc ol { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .toc a { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--r-pill); }
+  .book { padding-top: var(--s5); }
+}

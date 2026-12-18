@@ -7,7 +7,8 @@ A pentesting dojo that runs entirely on this Mac. No VM, no Docker. Public, live
 - `re/` — C crackmes (`build.sh`)
 - `leetcode/` — algorithm problems with a self-test
 - `bench/` — the benchmark: real solves scored against Juice Shop's own scoreboard
-- `web/` — the landing, `brand/` — the kit, `docs/` — walkthrough, whitepaper, security, contributing
+- `web/` — the landing; `web/book/` is the Handbook, generated from `docs/guides/*.md` by `tools/gen-book.py` (edit the guides, run the tool, never hand-edit `web/book/index.html`)
+- `brand/` — the kit, `docs/` — guides, walkthrough, whitepaper, security, contributing
 
 ## Rules for any agent here
 - `docs/RULES.md` is binding. Target is `127.0.0.1` or a listed training platform, nothing else.
