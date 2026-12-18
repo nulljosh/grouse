@@ -15,7 +15,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 | G1 | Juice Shop — a walkthrough per challenge category (SQLi, XSS, broken auth, IDOR…), each scored | L | done — SQLi, XSS, access-control/IDOR, broken-auth (`docs/guides/`), shipped v0.3.0 |
 | G2 | Reverse engineering — step-by-step per crackme (lldb breakpoints, reading registers) | M | done — `docs/guides/reverse-engineering.md`, Part II of the Handbook |
 | G3 | Getting-started guide per training platform in scope (HTB, THM, picoCTF, OverTheWire, PortSwigger) | M | done — `docs/guides/training-platforms.md`, Part III of the Handbook |
-| G4 | "Own box" guide — spin up a target you own and point grouse at it safely | S | todo |
+| G4 | "Own box" guide — spin up a target you own and point grouse at it safely | S | done — `docs/guides/own-box.md`, Part III. **Guides block (G1–G4) complete.** |
 
 ## 2. Content — deepen the room
 

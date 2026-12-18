@@ -25,6 +25,7 @@ ORDER = [
     ("broken-auth", "Broken authentication", "Part I · The web shop"),
     ("reverse-engineering", "Reverse engineering", "Part II · The binaries"),
     ("training-platforms", "Where to go next", "Part III · Beyond the dojo"),
+    ("own-box", "Your own targets", "Part III · Beyond the dojo"),
 ]
 
 PREFACE = """\

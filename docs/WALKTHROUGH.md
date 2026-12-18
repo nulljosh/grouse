@@ -19,6 +19,7 @@ verified against Juice Shop's own scoreboard. Read them as one book at
 - [Broken authentication](guides/broken-auth.md)
 - [Reverse engineering the crackmes](guides/reverse-engineering.md)
 - [Where to go next: the training platforms](guides/training-platforms.md)
+- [Your own targets: spin up a box](guides/own-box.md)
 
 ## Pentest (OWASP Juice Shop)
 
