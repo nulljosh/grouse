@@ -10,5 +10,7 @@
 - [x] Group Anagrams (medium)
 - [x] Longest Substring Without Repeating Characters (medium)
 - [x] Top K Frequent Elements (medium)
+- [x] Trapping Rain Water (hard)
+- [x] LRU Cache (medium)
 
-Next up (harder): Trapping Rain Water, LRU Cache, Word Break, Course Schedule, Median of Two Sorted Arrays.
+Next up (harder): Word Break, Course Schedule, Median of Two Sorted Arrays.

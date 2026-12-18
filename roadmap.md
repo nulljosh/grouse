@@ -21,7 +21,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 
 | # | Row | Size | Status |
 |---|-----|------|--------|
-| 7 | Two harder LeetCode: Trapping Rain Water, LRU Cache | S | todo |
+| 7 | Two harder LeetCode: Trapping Rain Water, LRU Cache | S | done — `leetcode/solutions.py`, 10/10 self-test |
 | 8 | More Juice Shop challenges, each scored by the benchmark | M | todo |
 | 9 | Two harder crackmes (anti-debug, packed) + solutions | M | todo |
 
