@@ -60,3 +60,7 @@ comes after. v1.0 = guides done and content deep, not "more tools."
 ## v1.0 — gated on Joshua's yes
 
 Cut when the guides (G1–G4) are done and content is deep. Major, so it needs an explicit yes.
+
+## Ingested 2026-12-19
+- [ ] (Note "Grouse") Book needs to be accessible from the website / landing.
+- [ ] (Note "Grouse") Footer on the landing page needs animation.
