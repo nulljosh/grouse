@@ -63,4 +63,4 @@ Cut when the guides (G1–G4) are done and content is deep. Major, so it needs a
 
 ## Ingested 2026-12-19
 - [ ] (Note "Grouse") Book needs to be accessible from the website / landing.
-- [ ] (Note "Grouse") Footer on the landing page needs animation.
+- [x] (Note "Grouse") Footer on the landing page needs animation.
